@@ -41,6 +41,9 @@ xmllint --noout \
 # See: https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-preinstall
 test -f /usr/share/flatpak/preinstall.d/bazaar.preinstall
 
+# Every image the bazaar curated page references has to exist (generated in get-aurora-dev/common)
+grep -o 'file:///run/host/etc/bazaar/[^[:space:]"]*' /etc/bazaar/curated.yaml | sed 's|^file:///run/host||' | xargs -r -n1 test -f
+
 # plasma-welcome customizations (pages come from get-aurora-dev/common),
 # the wrapper in /usr/bin/plasma-welcome lists 01-Bazaar and 02-Donate explicitly
 test -f /usr/share/plasma/plasma-welcome/intro-customization.desktop
