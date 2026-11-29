@@ -5,6 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/build-image-latest-main.yml': []
     '.github/workflows/build-image-stable.yml': []
+    '.github/workflows/build-image-testing-kde-nightly.yml': []
     '.github/workflows/build-image-testing.yml': []
     '.github/workflows/cherry-pick-to-stable.yml':
         - 'actions/checkout@v7.0.1'
@@ -31,6 +32,8 @@ workflows:
         - 'github/codeql-action@v4.39.5'
         - 'ossf/scorecard-action@v2.6.0'
     '.github/workflows/trigger-schedule-stable-image.yml':
+        - 'actions/checkout@v7.0.1'
+    '.github/workflows/validate-just-shell.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/validate-renovate.yml':
         - 'actions/checkout@v7.0.1'
