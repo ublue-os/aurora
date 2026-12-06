@@ -35,7 +35,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 500
-          ref: ${{ vars.STABLE_BRANCH }}
+          # Match the image revision so both ends of the changelog range are reachable.
+          ref: ${{ github.sha }}
 
       - name: Install Just
         run: |
