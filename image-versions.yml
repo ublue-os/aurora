@@ -9,13 +9,13 @@ images:
   - name: common
     image: ghcr.io/get-aurora-dev/common
     tag: latest
-    digest: sha256:cd50fb2a0217c9304bef8daf4474ade32a3bda65b2504a64cd158c4406221950
+    digest: sha256:82338e365763e48fca9dc34478e4c67574c8612f0c0a57c9c67ccc91a815f9a6
 
   # https://github.com/ublue-os/brew
   - name: brew
     image: ghcr.io/ublue-os/brew
     tag: latest
-    digest: sha256:2dfbc7797850609fe2abde9e5ade8f412ac8bf9001847cc29601af32c2c43dc4
+    digest: sha256:a0af46ae477b366f1a39274b14e7fd724bf7f2ebc1f2c64eb4413f26d3509a73
 
   # https://github.com/coreos/chunkah
   - name: chunkah
