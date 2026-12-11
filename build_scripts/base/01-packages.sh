@@ -236,6 +236,12 @@ dnf -y remove "${EXCLUDED_PACKAGES[@]}"
 #    dnf5 upgrade --refresh --advisory=FEDORA-2024-dd2e9fb225
 #fi
 
+# Pull the latest bootc release from updates-testing on testing images to get
+# fixes early.
+if [[ ${UBLUE_IMAGE_TAG} =~ "testing" ]]; then
+  dnf -y upgrade --enablerepo=updates-testing --refresh bootc
+fi
+
 # we won't be building plasma-setup for nightly versions of KDE
 if [[ ${UBLUE_IMAGE_TAG} != "testing-kde-nightly" ]]; then
   # https://invent.kde.org/plasma/plasma-setup/-/issues/72
