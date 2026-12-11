@@ -9,7 +9,7 @@ images:
   - name: common
     image: ghcr.io/get-aurora-dev/common
     tag: latest
-    digest: sha256:82338e365763e48fca9dc34478e4c67574c8612f0c0a57c9c67ccc91a815f9a6
+    digest: sha256:043a14081a736c20c97a7d8cf652c811a8be1e11a68cd63f3b6fcc8b53f2948f
 
   # https://github.com/ublue-os/brew
   - name: brew
