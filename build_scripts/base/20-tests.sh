@@ -207,4 +207,6 @@ fi
 
 /ctx/build_scripts/shared/validate-repos.sh
 
+uupd config-dump
+
 echo "::endgroup::"
