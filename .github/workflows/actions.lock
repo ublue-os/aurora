@@ -10,7 +10,7 @@ workflows:
     '.github/workflows/cherry-pick-to-stable.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'korthout/backport-action@v5.0.0'
+        - 'korthout/backport-action@v5.1.0'
     '.github/workflows/clean.yml':
         - 'dataaxiom/ghcr-cleanup-action@v1.3.0'
     '.github/workflows/generate-release.yml':
@@ -97,9 +97,9 @@ dependencies:
         commit: 'sha1-68572aeaadb7f76bd408246328e95926323402b5'
         owner_id: 32797673
         repo_id: 1104647885
-    'korthout/backport-action@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-ad272ff24e4a8593bf18a951a154ae6af93b26b8'
+    'korthout/backport-action@v5.1.0':
+        ref: 'v5.1.0'
+        commit: 'sha1-9dce6d167545b056008566103faa694b173d3b3f'
         owner_id: 3511026
         repo_id: 312027768
     'oras-project/setup-oras@v2.0.4':
