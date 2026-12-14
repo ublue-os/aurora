@@ -1,9 +1,9 @@
 images:
-  # https://gitlab.com/fedora/ostree/ci-test
-  - name: kinoite
-    image: quay.io/fedora-ostree-desktops/kinoite
+  # https://forge.fedoraproject.org/atomic-desktops/remix-preview
+  - name: kde
+    image: quay.io/fedora-remix-atomic-desktops-preview
     tag: 45
-    digest: sha256:d6008d6259c1c3ee4fdcccc8c8e5f19c3f297ad775d55bc8123c34b7aab39ea5
+    digest: sha256:bf284fcfdc3a75c1076f53cd1b90ea134f00583f43a2fe0664a9146f660a68b3
 
   # https://github.com/get-aurora-dev/common
   - name: common
