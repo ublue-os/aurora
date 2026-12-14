@@ -41,6 +41,7 @@ FEDORA_PACKAGES=(
   autofs
   borgbackup
   davfs2
+  distribution-gpg-keys # we need them for terra during our build
   distrobox
   evtest
   fastfetch
