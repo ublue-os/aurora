@@ -93,6 +93,7 @@ FEDORA_PACKAGES=(
   restic
   samba-winbind{,-clients,-modules}
   sbsigntools
+  speech-dispatcher-utils # now needed because not here on new base images
   setools-console
   setroubleshoot-plugins
   solaar-udev
@@ -102,6 +103,7 @@ FEDORA_PACKAGES=(
   tesseract-devel
   tesseract-langpack-{deu,fra,spa,por,ita,pol,fin,nld,jpn,jpn_vert,hin,chi_sim,chi_sim_vert,chi_tra,chi_tra_vert}
   tmux
+  toolbox # konsole relies on this to show the bar at the bottom when using distrobox this probably needs to be fixed upstream
   traceroute
   vim
   xdg-native-messaging-proxy
@@ -111,6 +113,7 @@ FEDORA_PACKAGES=(
 
 # these should be fetched from solopasha copr on nightly images
 PLASMA_PACKAGES=(
+  plasma-browser-integration # also gone from new images
   plasma-firewall
   plasma-oxygen
 )
