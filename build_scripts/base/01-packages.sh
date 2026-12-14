@@ -214,9 +214,6 @@ dnf do -y \
 # Packages to exclude - common to all versions
 EXCLUDED_PACKAGES=(
   akonadi-server{,-mysql}
-  fedora-bookmarks
-  fedora-chromium-config{,-kde}
-  fedora-third-party
   firewall-config
   kcharselect
   khelpcenter
