@@ -217,13 +217,11 @@ EXCLUDED_PACKAGES=(
   fedora-bookmarks
   fedora-chromium-config{,-kde}
   fedora-third-party
-  firefox
   firewall-config
   kcharselect
   khelpcenter
   krfb{,-libs}
   plasma-discover{,-libs}
-  plasma-welcome-fedora
   # https://github.com/ublue-os/aurora/issues/3066
   xwaylandvideobridge
 )
