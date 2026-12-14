@@ -148,7 +148,7 @@ done
 UNWANTED_PACKAGES=(
   akonadi-server
   fedora-flathub-remote
-  fedora-logos
+  fedora-logos # violates fedora trademark
   fedora-third-party
   firefox
   plasma-discover
