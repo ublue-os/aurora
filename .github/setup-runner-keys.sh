@@ -9,10 +9,10 @@ REGISTRIES="/etc/containers/registries.d"
 
 mkdir -p "${PKI_DIR}" "${REGISTRIES}"
 cp cosign.pub "${PKI_DIR}/ghcr.io-ublue-os.pub"
-cp quay.io-fedora-ostree-desktops.pub "${PKI_DIR}"
+cp quay.io-fedora-remix-atomic-desktops-preview.pub "${PKI_DIR}"
 
 yq -n '.docker."ghcr.io/ublue-os".use-sigstore-attachments = true' | tee "${REGISTRIES}"/ublue-os.yaml
-yq -n '.docker."quay.io/fedora-ostree-desktops".use-sigstore-attachments = true' | tee "${REGISTRIES}"/fedora-ostree-desktops.yaml
+yq -n '.docker."quay.io/fedora-remix-atomic-desktops-preview".use-sigstore-attachments = true' | tee "${REGISTRIES}"/fedora-remix-atomic-desktops-preview.yaml
 
 jq '.transports.docker["ghcr.io/ublue-os"] = [
   {
@@ -23,10 +23,10 @@ jq '.transports.docker["ghcr.io/ublue-os"] = [
     }
   }
 ] |
-.transports.docker["quay.io/fedora-ostree-desktops"] = [
+.transports.docker["quay.io/fedora-remix-atomic-desktops-preview"] = [
   {
     "type": "sigstoreSigned",
-    "keyPath": "/etc/pki/containers/quay.io-fedora-ostree-desktops.pub",
+    "keyPath": "/etc/pki/containers/quay.io-fedora-remix-atomic-desktops-preview.pub",
     "signedIdentity": {
       "type": "matchRepository"
     }
