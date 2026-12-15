@@ -2,24 +2,19 @@
 
 set -ouex pipefail
 
-IMAGE_PRETTY_NAME="Aurora"
-IMAGE_LIKE="fedora"
-HOME_URL="https://getaurora.dev/"
-DOCUMENTATION_URL="https://docs.getaurora.dev"
-SUPPORT_URL="https://github.com/ublue-os/aurora/issues/"
-BUG_SUPPORT_URL="https://github.com/ublue-os/aurora/issues/"
-CODE_NAME="Stargazer"
-VERSION="${VERSION:-00.00000000}"
+OS_RELEASE="/usr/lib/os-release"
+
+trap 'cat ${OS_RELEASE}' EXIT
 
 IMAGE_INFO="/usr/share/ublue-os/image-info.json"
 IMAGE_REF="ostree-image-signed:docker://ghcr.io/$IMAGE_VENDOR/$IMAGE_NAME"
 
-# Image Flavor
 image_flavor="main"
 if [[ ${IMAGE_NAME} =~ nvidia-open ]]; then
   image_flavor="nvidia-open"
 fi
 
+mkdir -p "$(dirname $IMAGE_INFO)"
 cat > $IMAGE_INFO << EOF
 {
   "image-name": "$IMAGE_NAME",
@@ -32,50 +27,48 @@ cat > $IMAGE_INFO << EOF
 }
 EOF
 
-# FIXME; This is all a mess, make this less bad
-sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\"${IMAGE_PRETTY_NAME} (Version: ${VERSION})\"|" /usr/lib/os-release
+# carry over some values from the base image
+# do not source /usr/lib/os-release from the base image, it will overwrite variables set from build-arg's
+# we probably don't want to overwrite this ecause it contains the compose date/run of day of the base image
+OSTREE_VERSION=$(grep -E ^OSTREE_VERSION ${OS_RELEASE})
+SUPPORT_END=$(grep -E ^SUPPORT_END ${OS_RELEASE})
+# FIXME; we probably want our own colors?
+ANSI_COLOR=$(grep -E ^ANSI_COLOR ${OS_RELEASE})
+LOGO=$(grep -E ^LOGO ${OS_RELEASE})
 
-sed -i "s|^ID=.*|ID=${IMAGE_PRETTY_NAME,,}|" /usr/lib/os-release
+IMAGE_PRETTY_NAME="Aurora"
 
-# FIXME; we should proabably change this to DX/nvidia can be a variant I guess?
-sed -i "\|^VARIANT_ID|d" /usr/lib/os-release
-# We don't need to specify that Aurora is a KDE variant, there will not be any other Desktops
-sed -i "\|^VARIANT|d" /usr/lib/os-release
-
-# FIXME; no beta tag anymore, set testing to development
-if [[ ${UBLUE_IMAGE_TAG} == "beta" ]]; then
-  sed -i "s|^RELEASE_TYPE=.*|RELEASE_TYPE=${UBLUE_IMAGE_TAG}|" /usr/lib/os-release
+# we want to inherit from base image generally and our :testing should always be set to development despite being based on stable versions of fedora
+if [[ ${UBLUE_IMAGE_TAG} =~ "testing" ]]; then
+  RELEASE_TYPE="development"
 fi
 
-sed -i "s|^NAME=.*|NAME=\"$IMAGE_PRETTY_NAME\"|" /usr/lib/os-release
-
-sed -i "s|^HOME_URL=.*|HOME_URL=\"$HOME_URL\"|" /usr/lib/os-release
-sed -i "s|^DOCUMENTATION_URL=.*|DOCUMENTATION_URL=\"$DOCUMENTATION_URL\"|" /usr/lib/os-release
-sed -i "s|^SUPPORT_URL=.*|SUPPORT_URL=\"$SUPPORT_URL\"|" /usr/lib/os-release
-sed -i "s|^BUG_REPORT_URL=.*|BUG_REPORT_URL=\"$BUG_SUPPORT_URL\"|" /usr/lib/os-release
-
-# FIXME: fedoraproject/fedora-remix/universal blue don't publish CVE data, is this even useful?
-sed -i "s|^CPE_NAME=\"cpe:/o:fedora-remix:kde|CPE_NAME=\"cpe:/o:universal-blue:${IMAGE_PRETTY_NAME,}|" /usr/lib/os-release
-
-sed -i "s|^DEFAULT_HOSTNAME=.*|DEFAULT_HOSTNAME=\"${IMAGE_PRETTY_NAME,}\"|" /usr/lib/os-release
-sed -i "s|^ID=fedora-remix|ID=${IMAGE_PRETTY_NAME,}\nID_LIKE=\"${IMAGE_LIKE}\"|" /usr/lib/os-release
-sed -i "/^REDHAT_BUGZILLA_PRODUCT=/d; /^REDHAT_BUGZILLA_PRODUCT_VERSION=/d; /^REDHAT_SUPPORT_PRODUCT=/d; /^REDHAT_SUPPORT_PRODUCT_VERSION=/d" /usr/lib/os-release
-sed -i "s|^VERSION_CODENAME=.*|VERSION_CODENAME=\"$CODE_NAME\"|" /usr/lib/os-release
-sed -i "s|^VERSION=.*|VERSION=\"${VERSION}\"|" /usr/lib/os-release
-# FIXME; this is the only thing using ' instead of "
-sed -i "s|^OSTREE_VERSION=.*|OSTREE_VERSION=\'${VERSION}\'|" /usr/lib/os-release
-
-if [[ -n ${SHA_HEAD_SHORT:-} ]]; then
-  echo "BUILD_ID=\"$SHA_HEAD_SHORT\"" >> /usr/lib/os-release
-fi
-
-# Added in systemd 249.
-# https://www.freedesktop.org/software/systemd/man/latest/os-release.html#IMAGE_ID=
-echo "IMAGE_ID=\"${IMAGE_NAME}\"" >> /usr/lib/os-release
-echo "IMAGE_VERSION=\"${VERSION}\"" >> /usr/lib/os-release
-
-# Debugging
-cat /usr/lib/os-release
+# TODO; github ci run URL?
+cat > ${OS_RELEASE} << EOF
+NAME="${IMAGE_PRETTY_NAME}"
+VERSION="${VERSION:-00.00000000}"
+RELEASE_TYPE="${RELEASE_TYPE:-stable}"
+ID=${IMAGE_PRETTY_NAME,,}
+ID_LIKE="fedora"
+VERSION_ID=${FEDORA_MAJOR_VERSION}
+VERSION_CODENAME="Stargazer"
+PRETTY_NAME="${IMAGE_PRETTY_NAME} (Version: ${VERSION})"
+${ANSI_COLOR}
+${LOGO}
+CPE_NAME="cpe:/o:universal-blue:${IMAGE_PRETTY_NAME,,}:${FEDORA_MAJOR_VERSION}"
+DEFAULT_HOSTNAME="${IMAGE_PRETTY_NAME,,}-????-????"
+HOME_URL="https://getaurora.dev"
+DOCUMENTATION_URL="https://docs.getaurora.dev"
+SUPPORT_URL="https://github.com/ublue-os/aurora/issues"
+BUG_SUPPORT_URL="https://github.com/ublue-os/aurora/issues"
+${SUPPORT_END}
+VARIANT="${UBLUE_IMAGE_TAG^} Stream"
+VARIANT_ID=${IMAGE_NAME}
+BUILD_ID="${SHA_HEAD_SHORT}"
+IMAGE_ID="${IMAGE_NAME}"
+IMAGE_VERSION="${VERSION}"
+${OSTREE_VERSION}
+EOF
 
 # Fix issues caused by ID no longer being fedora
 sed -i 's|^EFIDIR=.*|EFIDIR="fedora"|' /usr/sbin/grub2-switch-to-blscfg
