@@ -1,7 +1,7 @@
 images:
   # https://forge.fedoraproject.org/atomic-desktops/remix-preview
   - name: kde
-    image: quay.io/fedora-remix-atomic-desktops-preview
+    image: quay.io/fedora-remix-atomic-desktops-preview/kde
     tag: 45
     digest: sha256:bf284fcfdc3a75c1076f53cd1b90ea134f00583f43a2fe0664a9146f660a68b3
 
