@@ -4,9 +4,6 @@ echo "::group:: ===$(basename "$0")==="
 
 set -eoux pipefail
 
-# HACK for https://github.com/ublue-os/aurora/issues/2624 https://bugs.kde.org/show_bug.cgi?id=523540
-mv /usr/bin/plasma-welcome /usr/bin/plasma-welcome-original
-
 # Copy Files to Container
 rsync -rvKl /ctx/system_files/shared/ /
 

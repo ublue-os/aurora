@@ -10,7 +10,7 @@ workflows:
     '.github/workflows/cherry-pick-to-stable.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'korthout/backport-action@v5.0.0'
+        - 'korthout/backport-action@v5.1.0'
     '.github/workflows/clean.yml':
         - 'dataaxiom/ghcr-cleanup-action@v1.3.0'
     '.github/workflows/generate-release.yml':
@@ -29,7 +29,7 @@ workflows:
     '.github/workflows/scorecard.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'github/codeql-action@v4.39.5'
+        - 'github/codeql-action@v4.39.6'
         - 'ossf/scorecard-action@v2.6.0'
     '.github/workflows/trigger-schedule-stable-image.yml':
         - 'actions/checkout@v7.0.1'
@@ -87,9 +87,9 @@ dependencies:
         commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
-    'github/codeql-action@v4.39.5':
-        ref: 'v4.39.5'
-        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@v4.39.6':
+        ref: 'v4.39.6'
+        commit: 'sha1-819595899d1cfe1cc8699600736abce75d59edb3'
         owner_id: 9919
         repo_id: 259445878
     'hastd/free-disk-space@v0.1.2':
@@ -97,9 +97,9 @@ dependencies:
         commit: 'sha1-68572aeaadb7f76bd408246328e95926323402b5'
         owner_id: 32797673
         repo_id: 1104647885
-    'korthout/backport-action@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-ad272ff24e4a8593bf18a951a154ae6af93b26b8'
+    'korthout/backport-action@v5.1.0':
+        ref: 'v5.1.0'
+        commit: 'sha1-9dce6d167545b056008566103faa694b173d3b3f'
         owner_id: 3511026
         repo_id: 312027768
     'oras-project/setup-oras@v2.0.4':

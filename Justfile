@@ -5,8 +5,8 @@ mod lint 'lint.just'
 check: lint::just-check
 
 export repo_organization := lowercase(env("GITHUB_REPOSITORY_OWNER", "ublue-os"))
-export base_image_org := lowercase(env("BASE_IMAGE_ORG", "quay.io/fedora-ostree-desktops"))
-export base_image_name := lowercase(env("BASE_IMAGE_NAME", "kinoite"))
+export base_image_org := lowercase(env("BASE_IMAGE_ORG", "quay.io/fedora-remix-atomic-desktops-preview"))
+export base_image_name := lowercase(env("BASE_IMAGE_NAME", "kde"))
 
 stable_version := "45"
 latest_version := "45"
