@@ -147,8 +147,10 @@ done
 # and are considered footguns
 UNWANTED_PACKAGES=(
   akonadi-server
+  fedora-bookmarks
+  fedora-chromium-config{,-kde}
   fedora-flathub-remote
-  fedora-logos
+  fedora-logos # violates fedora trademark
   fedora-third-party
   firefox
   plasma-discover

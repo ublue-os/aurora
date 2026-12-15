@@ -41,6 +41,7 @@ FEDORA_PACKAGES=(
   autofs
   borgbackup
   davfs2
+  distribution-gpg-keys # we need them for terra during our build
   distrobox
   evtest
   fastfetch
@@ -93,6 +94,7 @@ FEDORA_PACKAGES=(
   restic
   samba-winbind{,-clients,-modules}
   sbsigntools
+  speech-dispatcher-utils # now needed because not here on new base images
   setools-console
   setroubleshoot-plugins
   solaar-udev
@@ -102,6 +104,7 @@ FEDORA_PACKAGES=(
   tesseract-devel
   tesseract-langpack-{deu,fra,spa,por,ita,pol,fin,nld,jpn,jpn_vert,hin,chi_sim,chi_sim_vert,chi_tra,chi_tra_vert}
   tmux
+  toolbox # konsole relies on this to show the bar at the bottom when using distrobox this probably needs to be fixed upstream
   traceroute
   vim
   xdg-native-messaging-proxy
@@ -111,6 +114,7 @@ FEDORA_PACKAGES=(
 
 # these should be fetched from solopasha copr on nightly images
 PLASMA_PACKAGES=(
+  plasma-browser-integration # also gone from new images
   plasma-firewall
   plasma-oxygen
 )
@@ -210,16 +214,11 @@ dnf do -y \
 # Packages to exclude - common to all versions
 EXCLUDED_PACKAGES=(
   akonadi-server{,-mysql}
-  fedora-bookmarks
-  fedora-chromium-config{,-kde}
-  fedora-third-party
-  firefox
   firewall-config
   kcharselect
   khelpcenter
   krfb{,-libs}
   plasma-discover{,-libs}
-  plasma-welcome-fedora
   # https://github.com/ublue-os/aurora/issues/3066
   xwaylandvideobridge
 )
@@ -256,8 +255,6 @@ if [[ ${IMAGE_FLAVOR} == "dx" ]]; then
 fi
 
 # Keep *-logos in RPM DB for downstream package installations
-# We are not allowed to ship an empty fedora-logos package
-dnf -y swap fedora-logos generic-logos
 rpm --erase --nodeps --nodb generic-logos
 
 echo "::endgroup::"
