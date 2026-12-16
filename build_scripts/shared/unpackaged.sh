@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # See: https://github.com/coreos/chunkah#customizing-the-layers
-echo "::group:: ===$(basename "$0")==="
 
 set -eoux pipefail
 

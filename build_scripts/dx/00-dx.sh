@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -ouex pipefail
 
 # Apply IP Forwarding before installing Docker to prevent messing with LXC networking
