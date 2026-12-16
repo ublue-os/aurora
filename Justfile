@@ -302,7 +302,6 @@ build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="fal
     fi
 
     ${BUILDAH} build "${PODMAN_BUILD_ARGS[@]}" .
-    echo "::endgroup::"
 
 # Build Image and Rechunk
 [arg("flavor", long="flavor", short="f")]
