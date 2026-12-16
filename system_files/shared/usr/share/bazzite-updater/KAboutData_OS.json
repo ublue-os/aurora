@@ -1,0 +1,136 @@
+{
+    "displayName": "%OsRelease.NAME",
+    "version": "%OsRelease.VERSION",
+    "programLogo": "%OsRelease.LOGO",
+    "homepage": "%OsRelease.HOME_URL",
+    "bugAddress": "%OsRelease.BUG_REPORT_URL",
+    "copyrightStatement": "© 2024-%CurrentYear",
+
+    "shortDescription": "The ultimate productiviy Workstation.",
+    "otherText": "Aurora combines the familiar windows-like KDE Desktop Interface with robustness and unparalleled ease of use. It is intended to be maintenance-free, reliable, fast, and easy to use.",
+    "authors": [
+        {
+            "name": "NiHaiden",
+            "task": "Maintainer",
+            "emailAddress": "",
+            "webAddress": "https://github.com/Nihaiden"
+        },
+        {
+            "name": "inffy",
+            "task": "Maintainer",
+            "emailAddress": "",
+            "webAddress": "https://github.com/inffy"
+        },
+        {
+            "name": "ledif",
+            "task": "Maintainer",
+            "emailAddress": "",
+            "webAddress": "https://github.com/ledif"
+        },
+        {
+            "name": "renner0e",
+            "task": "Maintainer",
+            "emailAddress": "",
+            "webAddress": "https://github.com/renner0e"
+        },
+        {
+            "name": "nicknamenamenick",
+            "task": "Docs MVP",
+            "emailAddress": "",
+            "webAddress": "https://github.com/nicknamenamenick"
+        },
+        {
+            "name": "Jed",
+            "task": "Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/jedace07"
+        },
+        {
+            "name": "Fred Kite",
+            "task": "Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/fred-kite"
+        },
+        {
+            "name": "Ilias",
+            "task": "Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/bashilias"
+        },
+        {
+            "name": "cromelex",
+            "task": "Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/cromelex"
+        },
+        {
+            "name": "Jorge Castro",
+            "task": "Dinosaur Guy",
+            "emailAddress": "",
+            "webAddress": "https://github.com/castrojo"
+        },
+        {
+            "name": "Kyle Gospodnetich",
+            "task": "John Bazzite",
+            "emailAddress": "",
+            "webAddress": "https://github.com/KyleGospo"
+        },
+        {
+            "name": "Lumaeris",
+            "task": "Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/lumaeris"
+        },
+        {
+            "name": "dreamyukii",
+            "task": "Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/dreamyukii"
+        },
+        {
+            "name": "matrv",
+            "task": "Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/matrv"
+        },
+        {
+            "name": "m2Giles",
+            "task": "Universal Blue Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/m2Giles"
+        },
+        {
+            "name": "Benjamin Sherman",
+            "task": "Universal Blue Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/bsherman"
+        },
+        {
+            "name": "Tulip Blossom",
+            "task": "Universal Blue Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/tulilirockz"
+        },
+        {
+            "name": "Robert Sturla",
+            "task": "Universal Blue Contributor",
+            "emailAddress": "",
+            "webAddress": "https://github.com/p5"
+        },
+        {
+            "name": "And many more!",
+            "task": "",
+            "emailAddress": "",
+            "webAddress": "https://github.com/ublue-os/aurora/graphs/contributors"
+        }
+    ],
+    "credits": [],
+    "translators": [],
+    "licenses": [
+        {
+            "name": "Apache License Version 2.0",
+            "text": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "spdx": "Apache"
+        }
+    ]
+}
