@@ -15,7 +15,7 @@ workflows:
         - 'dataaxiom/ghcr-cleanup-action@v1.3.0'
     '.github/workflows/generate-release.yml':
         - 'actions/checkout@v7.0.1'
-        - 'oras-project/setup-oras@v2.0.4'
+        - 'oras-project/setup-oras@v2.0.5'
     '.github/workflows/needinfo-close.yml':
         - 'actions/stale@v11.0.0'
     '.github/workflows/reusable-build.yml':
@@ -24,7 +24,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'anchore/sbom-action@v0.24.4'
         - 'hastd/free-disk-space@v0.1.2'
-        - 'oras-project/setup-oras@v2.0.4'
+        - 'oras-project/setup-oras@v2.0.5'
         - 'sigstore/cosign-installer@v4.1.4'
     '.github/workflows/scorecard.yml':
         - 'actions/checkout@v7.0.1'
@@ -102,9 +102,9 @@ dependencies:
         commit: 'sha1-9dce6d167545b056008566103faa694b173d3b3f'
         owner_id: 3511026
         repo_id: 312027768
-    'oras-project/setup-oras@v2.0.4':
-        ref: 'v2.0.4'
-        commit: 'sha1-ac735097e22fe643015b0d19645f7c9a69942128'
+    'oras-project/setup-oras@v2.0.5':
+        ref: 'v2.0.5'
+        commit: 'sha1-7aaaa39a92a58d993bf61fb110ec1fe52ce4b965'
         owner_id: 81890686
         repo_id: 590286646
     'ossf/scorecard-action@v2.6.0':
