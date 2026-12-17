@@ -562,10 +562,6 @@ generate-build-tags $image=default_image $tag=default_tag $flavor=default_flavor
       # Legacy Compatibility Tag so stable-daily points to stable, do not remove this
       BUILD_TAGS+=("{{ tag }}-daily")
       BUILD_TAGS+=("${version}")
-      BUILD_TAGS+=("{{ tag }}-daily-${version}")
-      BUILD_TAGS+=("{{ tag }}-daily-${version:3}")
-      BUILD_TAGS+=("{{ tag }}-daily-${version}.${POINT}")
-      BUILD_TAGS+=("{{ tag }}-daily-${version:3}.${POINT}")
     elif [[ "{{ tag }}" == latest ]]; then
       # We only want :$FEDORA_VERSION to point to :latest
       BUILD_TAGS+=("{{ tag }}-${FEDORA_VERSION}")
