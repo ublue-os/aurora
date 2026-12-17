@@ -27,5 +27,3 @@ chmod 0600 "${INITRAMFS}"
 
 # for debugging
 sha256sum "${INITRAMFS}"
-
-echo "::endgroup::"

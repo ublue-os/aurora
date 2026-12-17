@@ -56,5 +56,3 @@ for file in htop nvtop; do
     desktop-file-edit --set-key=Hidden --set-value=true /usr/share/applications/${file}.desktop
   fi
 done
-
-echo "::endgroup::"

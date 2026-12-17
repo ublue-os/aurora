@@ -13,5 +13,3 @@ cat >> /usr/lib/systemd/system-preset/89-aurora-nvidia.preset << 'EOF'
 # https://github.com/flatpak/flatpak/issues/3907
 enable ublue-nvidia-flatpak-runtime-sync.service
 EOF
-
-echo "::endgroup::"

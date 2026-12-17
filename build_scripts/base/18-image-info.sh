@@ -72,5 +72,3 @@ EOF
 
 # Fix issues caused by ID no longer being fedora
 sed -i 's|^EFIDIR=.*|EFIDIR="fedora"|' /usr/sbin/grub2-switch-to-blscfg
-
-echo "::endgroup::"

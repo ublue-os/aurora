@@ -255,5 +255,3 @@ fi
 
 # Keep *-logos in RPM DB for downstream package installations
 rpm --erase --nodeps --nodb generic-logos
-
-echo "::endgroup::"

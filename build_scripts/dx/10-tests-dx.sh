@@ -31,5 +31,3 @@ for unit in "${IMPORTANT_UNITS[@]}"; do
     exit 1
   fi
 done
-
-echo "::endgroup::"

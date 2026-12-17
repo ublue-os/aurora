@@ -48,5 +48,3 @@ dnf versionlock add "${KERNEL_VERSIONLOCK[@]}"
 
 mkdir -p /etc/pki/akmods/certs
 ghcurl "https://github.com/ublue-os/akmods/raw/refs/heads/main/certs/public_key.der" -Lo /etc/pki/akmods/certs/akmods-ublue.der
-
-echo "::endgroup::"
