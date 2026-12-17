@@ -60,7 +60,7 @@ DEFAULT_HOSTNAME="${IMAGE_PRETTY_NAME,,}-????-????"
 HOME_URL="https://getaurora.dev"
 DOCUMENTATION_URL="https://docs.getaurora.dev"
 SUPPORT_URL="https://github.com/ublue-os/aurora/issues"
-BUG_SUPPORT_URL="https://github.com/ublue-os/aurora/issues"
+BUG_REPORT_URL="https://github.com/ublue-os/aurora/issues"
 ${SUPPORT_END}
 VARIANT="${UBLUE_IMAGE_TAG^} Stream"
 VARIANT_ID=${IMAGE_NAME}
