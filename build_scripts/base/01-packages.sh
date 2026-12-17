@@ -215,6 +215,7 @@ dnf do -y \
 EXCLUDED_PACKAGES=(
   akonadi-server{,-mysql}
   firewall-config
+  kaccounts-fedora
   kcharselect
   khelpcenter
   krfb{,-libs}
