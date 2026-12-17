@@ -239,8 +239,9 @@ build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="fal
     BUILD_ARGS=()
     # Target
     if [[ "${image}" =~ dx ]]; then
-           BUILD_ARGS+=("--build-arg" "IMAGE_FLAVOR=dx")
-           target="dx"
+        BUILD_ARGS+=("--build-arg" "IMAGE_FLAVOR=dx")
+    else
+        BUILD_ARGS+=("--build-arg" "IMAGE_FLAVOR=")
     fi
     BUILD_ARGS+=("--build-arg" "AKMODS_FLAVOR=${akmods_flavor}")
     BUILD_ARGS+=("--build-arg" "BASE_IMAGE_ORG=${base_image_org}")
