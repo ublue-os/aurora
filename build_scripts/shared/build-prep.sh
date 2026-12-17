@@ -57,5 +57,3 @@ sed -i 's@enabled=1@enabled=0@g' /usr/share/dnf5/repos.d/fedora-cisco-openh264.r
 mkdir -p /tmp/scripts/helpers
 install -Dm0755 /ctx/build_scripts/shared/utils/ghcurl /tmp/scripts/helpers/ghcurl
 install -Dm0755 /ctx/build_scripts/shared/utils/dnf-retry /tmp/scripts/helpers/dnf-retry
-
-echo "::endgroup::"

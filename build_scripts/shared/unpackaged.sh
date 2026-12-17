@@ -51,5 +51,3 @@ find /usr /etc /opt -newermt '1970-01-01T00:00:00Z' -exec touch -h -a -m -d '197
 
 # getfattr -R -d /usr 2> /dev/null || true
 # getfattr -R -d /etc 2> /dev/null || true
-
-echo "::endgroup::"

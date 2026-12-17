@@ -9,5 +9,3 @@ systemctl --global preset-all
 # https://bugzilla.redhat.com/show_bug.cgi?id=2584783
 # https://github.com/ublue-os/aurora/issues/3241
 systemctl --global mask gcr-ssh-agent.socket gcr-ssh-agent.service
-
-echo "::endgroup::"

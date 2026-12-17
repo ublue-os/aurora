@@ -90,5 +90,3 @@ mkdir -p /etc/modules-load.d
 tee /etc/modules-load.d/ip_tables.conf << EOF
 iptable_nat
 EOF
-
-echo "::endgroup::"
