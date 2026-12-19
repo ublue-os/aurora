@@ -179,6 +179,8 @@ COPR_UBLUE_OS_PACKAGES=(
 TERRA_PACKAGES=(
   # our auto-updater
   uupd
+  # graphical updater
+  bazzite-updater
   # used in motd, in general useful to have
   nerdfontssymbolsonly-nerd-fonts
   game-devices-udev
