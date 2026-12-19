@@ -488,7 +488,7 @@ akmods_flavor tag=default_tag:
     set -eou pipefail
 
     if [[ "{{ tag }}" =~ stable ]]; then
-        akmods_flavor="main"
+        akmods_flavor="coreos-stable"
     elif [[ "{{ tag }}" =~ testing ]]; then
         akmods_flavor="main"
     else
