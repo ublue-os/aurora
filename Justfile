@@ -9,7 +9,6 @@ export base_image_org := lowercase(env("BASE_IMAGE_ORG", "quay.io/fedora-remix-a
 export base_image_name := lowercase(env("BASE_IMAGE_NAME", "kde"))
 
 stable_version := "45"
-latest_version := "45"
 testing_version := "45"
 testing_kde_nightly_version := "45"
 
@@ -25,7 +24,6 @@ flavors := '(
 
 tags := '(
     [stable]=stable
-    [latest]=latest
     [testing]=testing
     [testing-kde-nightly]=testing-kde-nightly
 )'
@@ -160,13 +158,6 @@ build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="fal
               stable)
                   if [[ "${ARCH}" == "x86_64" ]]; then
                       # <Here is a link why we have it pinned>
-                      kernel_pin=""
-                  elif [[ "${ARCH}" == "aarch64" ]]; then
-                      kernel_pin=""
-                  fi
-                  ;;
-              latest)
-                  if [[ "${ARCH}" == "x86_64" ]]; then
                       kernel_pin=""
                   elif [[ "${ARCH}" == "aarch64" ]]; then
                       kernel_pin=""
@@ -471,8 +462,6 @@ fedora_version image=default_image tag=default_tag flavor=default_flavor:
     # Determine Version
     if [[ "{{ tag }}" == stable ]]; then
         VERSION="{{ stable_version }}"
-    elif [[ "{{ tag }}" == latest ]]; then
-        VERSION="{{ latest_version }}"
     elif [[ "{{ tag }}" == testing ]]; then
         VERSION="{{ testing_version }}"
     elif [[ "{{ tag }}" == testing-kde-nightly ]]; then
@@ -559,11 +548,12 @@ generate-build-tags $image=default_image $tag=default_tag $flavor=default_flavor
 
     # No special handling here for testing for now
     if [[ "{{ tag }}" == stable ]]; then
-      # Legacy Compatibility Tag so stable-daily points to stable, do not remove this
+      # Legacy Compatibility tags so :stable-daily and :latest point to :stable
+      # do not remove this
       BUILD_TAGS+=("{{ tag }}-daily")
+      BUILD_TAGS+=("latest")
+
       BUILD_TAGS+=("${version}")
-    elif [[ "{{ tag }}" == latest ]]; then
-      # We only want :$FEDORA_VERSION to point to :latest
       BUILD_TAGS+=("{{ tag }}-${FEDORA_VERSION}")
       BUILD_TAGS+=("${FEDORA_VERSION}-${version}")
       BUILD_TAGS+=("${FEDORA_VERSION}-${version:3}")
@@ -917,11 +907,10 @@ login-registry bin="" registry="":
     retry 5 60 echo "${GITHUB_TOKEN}" | "{{ bin }}" login "{{ registry }}" -u "${GITHUB_ACTOR}" --password-stdin
 
 # # Examples:
-#   > just retag-nvidia-on-ghcr stable stable-41.20250126.3 0
-#   > just retag-nvidia-on-ghcr latest latest-41.20250228.1 0
+#   > just retag-nvidia-on-ghcr stable stable.20261215.1 0
 #
-# working_tag: The tag of the most recent known good image (e.g., latest.20250126.3)
-# stream:      One of latest, stable or testing
+# working_tag: The tag of the most recent known good image (e.g., stable.20261215.1)
+# stream:      One of stable or testing
 # dry_run:     Only print the skopeo commands instead of running them
 #
 # First generate a PAT with package write access (https://github.com/settings/tokens)
