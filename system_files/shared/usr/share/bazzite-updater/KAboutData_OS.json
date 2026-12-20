@@ -1,0 +1,12 @@
+{
+  "displayName": "%OsRelease.NAME",
+  "version": "%OsRelease.VERSION",
+  "programLogo": "distributor-logo",
+  "homepage": "%OsRelease.HOME_URL",
+  "bugAddress": "%OsRelease.BUG_REPORT_URL",
+  "shortDescription": "Aurora KDE desktop",
+  "authors": [],
+  "credits": [],
+  "translators": [],
+  "licenses": []
+}

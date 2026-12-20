@@ -63,7 +63,14 @@ desktop-file-validate \
   /usr/share/applications/dev.getaurora.boot-to-windows.desktop \
   /usr/share/applications/dev.getaurora.offline-docs.desktop \
   /usr/share/applications/dev.getaurora.documentation.desktop \
-  /usr/share/applications/dev.getaurora.system-update.desktop
+  /usr/share/applications/io.github.rfrench3.bazzite-updater.desktop
+
+test ! -e /usr/share/applications/dev.getaurora.system-update.desktop
+test -f /usr/share/icons/hicolor/scalable/apps/io.github.rfrench3.bazzite-updater.svg
+test -x /usr/libexec/uupd-update
+test -f /usr/lib/systemd/system/uupd-manual.service
+grep -Fqx "automaticUpdateTimer=uupd.timer" /usr/share/bazzite-updater/config.ini
+jq -e 'any(.[].images[]; .name == env.IMAGE_NAME)' /usr/share/bazzite-updater/rebase-targets.json
 
 # Check for KDE Plasma version mismatch
 # Fedora Repos have gotten the newer one, trying to upgrade
@@ -91,6 +98,7 @@ if [[ $QT_VER != "$QTFS_VER" ]]; then
 fi
 
 IMPORTANT_PACKAGES=(
+  bazzite-updater
   distrobox
   fish
   flatpak
@@ -151,6 +159,7 @@ UNWANTED_PACKAGES=(
   fedora-logos # violates fedora trademark
   fedora-third-party
   firefox
+  kcm_ublue
   plasma-discover
   xwaylandvideobridge
 )

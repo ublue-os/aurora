@@ -1,0 +1,37 @@
+#!/usr/bin/bash
+
+set -euo pipefail
+
+# Both uupd services write JSON progress to the journal. Follow an existing
+# update instead of starting a second one.
+running=
+for unit in uupd.service uupd-manual.service; do
+  state=$(systemctl show --value -p ActiveState "$unit")
+  if [[ "$state" != inactive && "$state" != failed ]]; then
+    running=$unit
+    break
+  fi
+done
+
+if [[ -n "$running" ]]; then
+  since=$(LC_ALL=C TZ=UTC systemctl show --value -p InactiveExitTimestamp "$running")
+else
+  since="@$(date +%s.%6N)"
+fi
+
+journalctl -u "${running:-uupd-manual.service}" --follow --no-tail --since "$since" -o cat --synchronize-on-exit=yes &
+journal_pid=$!
+trap 'kill "$journal_pid" 2> /dev/null || true; wait "$journal_pid" || true' EXIT
+
+if [[ -z "$running" ]]; then
+  systemctl start --wait uupd-manual.service
+else
+  while true; do
+    state=$(systemctl show --value -p ActiveState "$running")
+    case "$state" in
+      inactive) exit 0 ;;
+      failed) exit 1 ;;
+    esac
+    sleep 1
+  done
+fi

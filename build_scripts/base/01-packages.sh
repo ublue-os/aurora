@@ -169,7 +169,6 @@ if [[ ${UBLUE_IMAGE_TAG} == "testing-kde-nightly" ]]; then
 fi
 
 COPR_UBLUE_OS_PACKAGES=(
-  kcm_ublue
   krunner-bazaar
   oversteer-udev
   # https://github.com/ublue-os/akmods/issues/537
@@ -177,7 +176,7 @@ COPR_UBLUE_OS_PACKAGES=(
 )
 
 TERRA_PACKAGES=(
-  # our auto-updater
+  bazzite-updater
   uupd
   # used in motd, in general useful to have
   nerdfontssymbolsonly-nerd-fonts

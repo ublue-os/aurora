@@ -5,6 +5,10 @@ set -eoux pipefail
 # Copy Files to Container
 rsync -rvKl /ctx/system_files/shared/ /
 
+# Replace the terminal launcher from common and keep Aurora's update icon.
+rm -f /usr/share/applications/dev.getaurora.system-update.desktop
+ln -sf aurora-update.svg /usr/share/icons/hicolor/scalable/apps/io.github.rfrench3.bazzite-updater.svg
+
 # refresh the icon cache so that the new icons are picked up
 # https://invent.kde.org/frameworks/kiconthemes/-/merge_requests/222
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor

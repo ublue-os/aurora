@@ -1,0 +1,27 @@
+[
+  {
+    "url": "ghcr.io/ublue-os",
+    "images": [
+      {
+        "name": "aurora",
+        "features": ["kde"],
+        "tags": ["stable", "latest", "testing"]
+      },
+      {
+        "name": "aurora-dx",
+        "features": ["kde", "devtools"],
+        "tags": ["stable", "latest", "testing"]
+      },
+      {
+        "name": "aurora-nvidia-open",
+        "features": ["kde", "nvidia"],
+        "tags": ["stable", "latest", "testing"]
+      },
+      {
+        "name": "aurora-dx-nvidia-open",
+        "features": ["kde", "devtools", "nvidia"],
+        "tags": ["stable", "latest", "testing"]
+      }
+    ]
+  }
+]
