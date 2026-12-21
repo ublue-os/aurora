@@ -1,0 +1,26 @@
+[
+    {
+        "url": "ghcr.io/ublue-os",
+        "images": [
+            {
+                "name": "aurora",
+                "tags": ["stable", "testing"]
+            },
+            {
+                "name": "aurora-dx",
+                "features": ["Developer Experience"],
+                "tags": ["stable", "testing"]
+            },
+            {
+                "name": "aurora-nvidia-open",
+                "features": ["Nvidia (RTX-Series/GTX 16xx) HW Support"],
+                "tags": ["stable", "testing"]
+            },
+            {
+                "name": "aurora-dx-nvidia-open",
+                "features": ["Nvidia (RTX-Series/GTX 16xx) HW Support", "Developer Experience"],
+                "tags": ["stable", "testing"]
+            }
+        ]
+    }
+]
