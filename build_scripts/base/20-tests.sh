@@ -204,4 +204,4 @@ fi
 
 /ctx/build_scripts/shared/validate-repos.sh
 
-uupd config-dump
+uupd config-dump 2>&1 1>/dev/null
