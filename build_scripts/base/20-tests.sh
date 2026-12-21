@@ -204,7 +204,7 @@ fi
 
 /ctx/build_scripts/shared/validate-repos.sh
 
-uupd config-dump 2>&1 1>/dev/null
+uupd config-dump > /dev/null
 
 # make sure copr plugin recognizes us as fedora
 dnf copr debug | grep -q "name_version: fedora-[0-9][0-9]$"
