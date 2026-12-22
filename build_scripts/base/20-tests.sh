@@ -52,7 +52,7 @@ test -f /usr/share/flatpak/remotes.d/flathub.flatpakrepo
 
 # Make sure to not pull in the bazzite one
 if [[ ${UBLUE_IMAGE_TAG} != "testing-kde-nightly" ]]; then
-  rpm -q plasma-setup --qf "%{RELEASE}" | grep -q aurora
+  grep -q aurora < <(rpm -q plasma-setup --qf "%{RELEASE}")
 fi
 
 test -f /usr/share/doc/aurora/aurora.pdf
@@ -135,7 +135,7 @@ NEGATIVO=(
 )
 
 for package in "${NEGATIVO[@]}"; do
-  rpm -q --qf "%{NAME} %{VENDOR}" "${package}" | grep -q "negativo17\.org" || {
+  grep -q "negativo17\.org" < <(rpm -q --qf "%{NAME} %{VENDOR}" "${package}") || {
     echo "${package} not from negativo... Exiting"
     exit 1
   }
@@ -192,7 +192,7 @@ if [[ ${IMAGE_NAME} =~ nvidia ]]; then
 fi
 
 for unit in "${IMPORTANT_UNITS[@]}"; do
-  if ! systemctl is-enabled "$unit" 2> /dev/null | grep -q "^enabled$"; then
+  if ! grep -q "^enabled$" < <(systemctl is-enabled "$unit" 2> /dev/null); then
     echo "${unit} is not enabled"
     exit 1
   fi
@@ -207,4 +207,4 @@ fi
 uupd config-dump > /dev/null
 
 # make sure copr plugin recognizes us as fedora
-dnf copr debug | grep -q "name_version: fedora-[0-9][0-9]$"
+grep -q "name_version: fedora-[0-9][0-9]$" < <(dnf copr debug)
