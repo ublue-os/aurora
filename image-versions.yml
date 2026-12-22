@@ -3,7 +3,7 @@ images:
   - name: kde
     image: quay.io/fedora-remix-atomic-desktops-preview/kde
     tag: 45
-    digest: sha256:ec7aae68668e3b7e4ac4a4f4ca991513e38da1eb0243ade72e3e71f36181ead9
+    digest: sha256:d78cce8b9debe9e26cc46dbc0d5e62e7c13c7b241d6100a25d0f1f0cb8d7667e
 
   # https://github.com/get-aurora-dev/common
   - name: common
