@@ -4,6 +4,7 @@
         "images": [
             {
                 "name": "aurora",
+                "features": ["Aurora"],
                 "tags": ["stable", "testing"]
             },
             {
@@ -13,7 +14,7 @@
             },
             {
                 "name": "aurora-nvidia-open",
-                "features": ["Nvidia (RTX-Series/GTX 16xx) HW Support"],
+                "features": ["Aurora", "Nvidia (RTX-Series/GTX 16xx) HW Support"],
                 "tags": ["stable", "testing"]
             },
             {
