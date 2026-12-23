@@ -41,6 +41,7 @@ ARG IMAGE_VENDOR
 ARG IMAGE_FLAVOR
 ARG UBLUE_IMAGE_TAG
 ARG SHA_HEAD_SHORT
+ARG CI_URL
 ARG VERSION
 
 # /* so ghcurl wrapper is available to all later RUNs */
