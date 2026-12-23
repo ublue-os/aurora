@@ -43,7 +43,6 @@ if [[ ${UBLUE_IMAGE_TAG} =~ "testing" ]]; then
   RELEASE_TYPE="development"
 fi
 
-# TODO; github ci run URL?
 cat > ${OS_RELEASE} << EOF
 NAME="${IMAGE_PRETTY_NAME}"
 VERSION="${VERSION:-00.00000000}"
@@ -68,6 +67,7 @@ BUILD_ID="${SHA_HEAD_SHORT}"
 IMAGE_ID="${IMAGE_NAME}"
 IMAGE_VERSION="${VERSION}"
 ${OSTREE_VERSION}
+AURORA_CI_URL="${CI_URL}"
 EOF
 
 # Fix issues caused by ID no longer being fedora

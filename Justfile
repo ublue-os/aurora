@@ -125,6 +125,7 @@ validate $image $tag $flavor:
     fi
 
 # Build Image
+[arg("ci_url", long="ci-url")]
 [arg("flavor", long="flavor", short="f")]
 [arg("ghcr", long="ghcr", value="true")]
 [arg("image", long="image", short="i")]
@@ -133,7 +134,7 @@ validate $image $tag $flavor:
 [arg("retry_pull", long="retry-pull", value="true")]
 [arg("tag", long="tag", short="t")]
 [group('Image')]
-build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="false" $ghcr="false" $kernel_pin="" $retry_pull="false":
+build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="false" $ghcr="false" $kernel_pin="" $retry_pull="false" $ci_url="localhost":
     #!/usr/bin/env bash
     set -eoux pipefail
 
@@ -258,6 +259,9 @@ build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="fal
     else
         BUILD_ARGS+=("--build-arg" "SHA_HEAD_SHORT=deadbeef")
     fi
+
+    BUILD_ARGS+=("--build-arg" "CI_URL=${ci_url}")
+
     BUILD_ARGS+=("--build-arg" "UBLUE_IMAGE_TAG=${tag}")
 
     # Labels
