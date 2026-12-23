@@ -3,7 +3,6 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/build-image-latest-main.yml': []
     '.github/workflows/build-image-stable.yml': []
     '.github/workflows/build-image-testing-kde-nightly.yml': []
     '.github/workflows/build-image-testing.yml': []
