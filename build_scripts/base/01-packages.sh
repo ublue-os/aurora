@@ -216,6 +216,7 @@ EXCLUDED_PACKAGES=(
   firewall-config
   kaccounts-fedora
   kcharselect
+  kdebugsettings
   khelpcenter
   krfb{,-libs}
   plasma-discover{,-libs}
