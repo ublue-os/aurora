@@ -54,20 +54,12 @@
       ],
       "schedule": ["on sunday"]
     },
-    // these two are needed because we don't really run images based on a schedule
+    // needed because we don't really run images based on a schedule
     // :testing/main branch must be defined first or else it overwrites rules for stable
     {
       "description": "Automerge kde base image digest updates on main with default merge strategy",
       "matchDepNames": ["quay.io/fedora-remix-atomic-desktops-preview/kde"],
       "matchUpdateTypes": ["digest"],
-      "automerge": true
-    },
-    {
-      "description": "Use merge commits when automerging into stable branches to match branch ruleset restrictions",
-      "matchDepNames": ["quay.io/fedora-remix-atomic-desktops-preview/kde"],
-      "matchUpdateTypes": ["digest"],
-      "matchBaseBranches": ["/^stable-f[0-9][0-9]$/"],
-      "automergeStrategy": "merge-commit",
       "automerge": true
     },
      {
