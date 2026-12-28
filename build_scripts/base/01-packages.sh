@@ -30,6 +30,11 @@ OVERRIDES=(
 )
 
 dnf5 distro-sync --skip-unavailable -y --repo='fedora-multimedia' "${OVERRIDES[@]}"
+# distro-sync only touches installed packages and the base image lacks Rusticl.
+# Install it before the versionlock, which would otherwise lock it to Fedora's build.
+dnf5 -y install \
+  --setopt=install_weak_deps=False \
+  --from-repo='fedora-multimedia' mesa-libOpenCL
 dnf5 versionlock add "${OVERRIDES[@]}"
 
 FEDORA_PACKAGES=(
