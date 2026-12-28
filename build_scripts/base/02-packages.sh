@@ -2,20 +2,23 @@
 
 set -ouex pipefail
 
-dnf makecache --refresh
-
-# Versionlocked packages
-VERSIONLOCK=(
-  # Prevent partial upgrading, major kde version updates black screened
-  # https://github.com/ublue-os/aurora/issues/1227
-  "qt6-*"
-  plasma-desktop
-  # Keep libzstd in sync with the zstd binary, a mismatch breaks dracut
-  zstd
-  libzstd
+# these are probably a bad idea to upgrade outside of the base image because of
+# mismatches or overwriting changes made on base images
+VERSIONLOCK_GLOBAL=(
+  'selinux-policy*' # broken contexts
+  # /boot/bootupd-state.json uses values from the rpm-ostree base image compose, probably very bad idea to upgrade these
+  bootupd
+  'grub2-*'
+  'shim-*'
 )
 
-dnf versionlock add "${VERSIONLOCK[@]}"
+EXCLUDE_UPGRADE=(
+  'kernel*' # gets replaced anyway
+)
+
+dnf versionlock add "${VERSIONLOCK_GLOBAL[@]}"
+
+dnf upgrade -y --exclude "${EXCLUDE_UPGRADE[@]}"
 
 PLASMA_VERS=$(rpm -q --qf "%{VERSION}" plasma-desktop)
 COPR_PREFIX="copr:copr.fedorainfracloud.org"
