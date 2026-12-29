@@ -822,13 +822,12 @@ disk-image $image=default_image $tag=default_tag $flavor=default_flavor $ghcr="f
     #!/usr/bin/env bash
     set -eoux pipefail
 
-    # this is enough for base aurora to make it more likely to run in CI
     if [[ "${ghcr}" == "true" ]]; then
-      # absurd size so it will always be enough for the image
-      IMG_SIZE=35G
+      # we only care about having enough for the install to finish and nothing else in CI
+      IMG_SIZE=25G
     else
       # Should at least be enough to rebase and install couple applications
-      IMG_SIZE=40G
+      IMG_SIZE=50G
     fi
 
     BYTES_IMAGE_SIZE=$(numfmt --from=iec ${IMG_SIZE})
