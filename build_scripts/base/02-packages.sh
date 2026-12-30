@@ -205,8 +205,11 @@ TAILSCALE=(tailscale)
 
 dnf -y install --from-repo="${COPR_PREFIX}:ublue-os:packages" "${COPR_UBLUE_OS_PACKAGES[@]}"
 
-# Install tailscale
-dnf -y install --from-repo='tailscale-stable' "${TAILSCALE[@]}"
+# Install tailscale & kAirpods
+# shellcheck disable=SC1010
+dnf -y do \
+  --action install --from-repo="${COPR_PREFIX}:ledif:kairpods" kairpods \
+  --action install --from-repo='tailscale-stable' "${TAILSCALE[@]}"
 
 # Packages to exclude - common to all versions
 EXCLUDED_PACKAGES=(

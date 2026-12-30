@@ -100,7 +100,6 @@ IMPORTANT_PACKAGES=(
   podman
   plasma-firewall
   plasma-login-manager
-  Sunshine
   systemd
   tailscale
   uupd
