@@ -1,0 +1,16 @@
+[Unit]
+Description=Aurora Latest stream deprecation notifier
+# TODO
+Documentation=https://docs.getaurora.dev/blog/deprecating-latest-WIP-does-not-exist-changeme
+ConditionPathIsReadWrite=/etc
+ConditionPathExists=!/etc/.aurora-latest-stable-daily-tag-migrated
+ConditionPathExists=/run/ostree-booted
+ConditionPathExists=/usr/bin/rpm-ostree
+After=rpm-ostreed.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/aurora-latest-stable-daily-stream-migration
+
+[Install]
+WantedBy=graphical.target

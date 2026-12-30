@@ -1,0 +1,12 @@
+[Unit]
+Description=Migrate Aurora latest and stable-daily stream to stable
+# TODO
+Documentation=https://docs.getaurora.dev/blog/deprecating-latest-WIP-does-not-exist-changeme
+
+[Timer]
+OnBootSec=5min
+Unit=aurora-latest-stable-daily-tag-notifier.service
+
+[Install]
+WantedBy=timers.target
+
