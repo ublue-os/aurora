@@ -784,16 +784,23 @@ setup-cache $image=default_image $tag=default_tag $flavor=default_flavor $ghcr="
     fi
 
 # Example: just bootc -t testing -- --help
+# Example: just bootc --ref ghcr.io/ublue-os/aurora:testing
 [arg("flavor", long="flavor", short="f")]
 [arg("image", long="image", short="i")]
+[arg("ref", long="ref", short="r")]
 [arg("tag", long="tag", short="t")]
 [private]
-bootc $image=default_image $tag=default_tag $flavor=default_flavor *ARGS:
+bootc $image=default_image $tag=default_tag $flavor=default_flavor $ref="" *ARGS:
     #!/usr/bin/env bash
     set -eoux pipefail
 
     {{ just }} validate --image "${image}" --tag "${tag}" --flavor "${flavor}"
     image_name=$({{ just }} image_name --image "${image}" --tag "${tag}" --flavor "${flavor}")
+    IMAGE="${image_name}:${tag}"
+
+    if [[ ${ref} != "" ]]; then
+      IMAGE=${ref}
+    fi
 
     BOOTC_INSTALL_OPTIONS=()
     BOOTC_INSTALL_OPTIONS+=("-v" "/var/lib/containers:/var/lib/containers" "-v" "/etc/containers:/etc/containers")
@@ -808,17 +815,19 @@ bootc $image=default_image $tag=default_tag $flavor=default_flavor *ARGS:
         "${BOOTC_INSTALL_OPTIONS[@]}" \
         -v /dev:/dev \
         -v "${BUILD_BASE_DIR:-.}:/data" \
-        "${image_name}:${tag}" bootc {{ ARGS }}
+        "${IMAGE}" bootc {{ ARGS }}
 
 # Example: sudo just disk-image -t testing --backend composefs
+# Example: sudo just disk-image --ref ghcr.io/ublue-os/aurora:testing
 # Create bootable image
 [arg("backend", long="backend")]
 [arg("flavor", long="flavor", short="f")]
 [arg("ghcr", long="ghcr", value="true")]
 [arg("image", long="image", short="i")]
+[arg("ref", long="ref", short="r")]
 [arg("tag", long="tag", short="t")]
 [group('Utility')]
-disk-image $image=default_image $tag=default_tag $flavor=default_flavor $ghcr="false" $backend="ostree":
+disk-image $image=default_image $tag=default_tag $flavor=default_flavor $ref="" $ghcr="false" $backend="ostree":
     #!/usr/bin/env bash
     set -eoux pipefail
 
@@ -851,7 +860,13 @@ disk-image $image=default_image $tag=default_tag $flavor=default_flavor $ghcr="f
       BOOTC_INSTALL_ARGS+=("--bootloader grub" "--composefs-backend")
     fi
 
-    {{ just }} bootc --image "${image}" --tag "${tag}" --flavor "${flavor}" install to-disk -- "${BOOTC_INSTALL_ARGS[@]}"
+    if [[ ${ref} != "" ]]; then
+      IMAGE="--ref ${ref}"
+    else
+      IMAGE="--image ${image} --tag ${tag} --flavor ${flavor}"
+    fi
+
+    {{ just }} bootc ${IMAGE} install to-disk -- "${BOOTC_INSTALL_ARGS[@]}"
 
 # FIXME: Please consider using podman push in the future for signing as well instead of temporary tag + cosign
 # See: https://github.com/ublue-os/aurora/pull/2199
