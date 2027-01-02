@@ -1,0 +1,18 @@
+[Unit]
+Description=Aurora Latest stream deprecation notifier
+Documentation=https://github.com/ublue-os/aurora/issues/3457
+
+ConditionPathIsReadWrite=/etc
+ConditionPathExists=!/etc/.aurora-latest-stable-daily-tag-migrated
+ConditionPathExists=!/etc/.aurora-latest-stable-daily-tag-migrated-checked
+
+ConditionPathExists=/run/ostree-booted
+ConditionPathExists=/usr/bin/rpm-ostree
+After=rpm-ostreed.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/aurora-latest-stable-daily-stream-migration
+
+[Install]
+WantedBy=graphical.target

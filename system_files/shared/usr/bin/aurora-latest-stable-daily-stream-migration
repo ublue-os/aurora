@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -eou pipefail
+
+# see /usr/lib/systemd/system/aurora-latest-stable-daily-tag-notifier.timer
+
+EOL_REGEX='^ghcr\.io/ublue-os/aurora(-dx)?(-nvidia-open)?:(stable-daily|latest)$'
+
+newest_deployment() {
+  BOOTC_STATUS=$(bootc status --json)
+  if jq -e '.status | objects | has("staged") and .staged != null' >/dev/null 2>&1 <<<"${BOOTC_STATUS}"; then
+    NEWEST_DEPLOYMENT=staged
+  else
+    NEWEST_DEPLOYMENT=booted
+  fi
+
+  IMAGE_TAG=$(jq -r ".status.${NEWEST_DEPLOYMENT}.image.image.image" <<<"${BOOTC_STATUS}")
+  echo "Detected $IMAGE_TAG"
+}
+
+# Ideally we would be using bootc upgrade --tag stable OR bootc switch
+# --mutate-in-place but we are stuck with rpm-ostree and this will break
+# incompatible deployments with layered packages and such and that makes things
+# so much more of a pain this also solves the issue of not having to
+# potentially wait for pending transactions, also needs no internet :P
+rebase_ostree() {
+
+  STATEROOT=$(jq -r ".status.${NEWEST_DEPLOYMENT}.ostree.stateroot" <<<"${BOOTC_STATUS}")
+  CHECKSUM=$(jq -r ".status.${NEWEST_DEPLOYMENT}.ostree.checksum" <<<"${BOOTC_STATUS}")
+  SERIAL=$(jq -r ".status.${NEWEST_DEPLOYMENT}.ostree.deploySerial" <<<"${BOOTC_STATUS}")
+
+  # this is how bootc does things
+  # actually rewrites the newest deployment to point to :stable
+  unshare -m /usr/bin/bash -c "mount -o remount,rw /sysroot && sed -i 's/:[^:]*$/:stable/' /sysroot/ostree/deploy/${STATEROOT}/deploy/${CHECKSUM}.${SERIAL}.origin"
+
+  STAMPFILE=/etc/.aurora-latest-stable-daily-tag-migrated
+  touch ${STAMPFILE}
+}
+
+notify() {
+  TITLE="Switching to Stable Aurora Stream"
+  MESSAGE="From ${IMAGE_TAG}.
+If you want to keep receving daily updates instead of weekly, use ujust rebase-helper and select the testing branch.
+  "
+
+  URL="https://github.com/ublue-os/aurora/issues/3457"
+
+  USERS="$(loginctl list-users --no-legend | awk '$1 != 0 {print $2}')"
+
+  for username in ${USERS}; do
+    machinectl shell "${username}@.host" /usr/bin/bash -c '
+      ACTION=$(notify-send \
+        --app-name=Aurora \
+        --icon=update-busy \
+        --urgency=critical \
+        "$1" \
+        "$2" \
+        --action="open=More Info" || true)
+
+      if [ "$ACTION" = "open" ]; then
+        systemd-run --user /usr/bin/xdg-open "$3"
+      fi
+    ' _ "$TITLE" "$MESSAGE" "$URL" &
+  done
+}
+
+newest_deployment
+
+if grep -qE "${EOL_REGEX}" < <(printf '%s\n' "${IMAGE_TAG}"); then
+  notify
+  rebase_ostree
+else
+  CHECKED_STAMPFILE=/etc/.aurora-latest-stable-daily-tag-migrated-checked
+  echo "No need to migrate any image tags, writing stampfile ${CHECKED_STAMPFILE}"
+  touch ${CHECKED_STAMPFILE}
+fi
