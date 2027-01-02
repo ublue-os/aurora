@@ -55,5 +55,5 @@ for file in htop nvtop; do
 done
 
 # we want aurora icons and not bazzite one's
-desktop-file-edit --set-icon=aurora-update /usr/share/applications/io.github.rfrench3.bazzite-updater.desktop
-cp /usr/share/icons/hicolor/scalable/apps/aurora-update.svg /usr/share/icons/hicolor/scalable/apps/io.github.rfrench3.bazzite-updater.svg
+desktop-file-edit --set-icon=aurora-update /usr/share/applications/io.github.rfrench3.teal-updater.desktop
+cp /usr/share/icons/hicolor/scalable/apps/aurora-update.svg /usr/share/icons/hicolor/scalable/apps/io.github.rfrench3.teal-updater.svg
