@@ -252,6 +252,12 @@ if [[ ${UBLUE_IMAGE_TAG} != "testing-kde-nightly" ]]; then
   dnf versionlock add plasma-setup
 fi
 
+# https://bugzilla.redhat.com/show_bug.cgi?id=2609989
+if [[ $(rpm -q --qf "%{VERSION}" atheros-firmware) == "20261224" ]]; then
+  dnf install -y --repo=updates-archive --setopt=install_weak_deps=False atheros-firmware-20261124
+  dnf versionlock add atheros-firmware
+fi
+
 # Install DX specific packages
 if [[ ${IMAGE_FLAVOR} == "dx" ]]; then
   /ctx/build_scripts/dx/00-dx.sh
