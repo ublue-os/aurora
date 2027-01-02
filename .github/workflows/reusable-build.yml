@@ -12,7 +12,7 @@ on:
         default: aurora
         type: string
       stream_name:
-        description: "The Fedora Version: stable, or latest"
+        description: "The Fedora Version: stable, or testing"
         required: true
         type: string
       architecture:

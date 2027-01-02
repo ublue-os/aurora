@@ -19,7 +19,7 @@ git cherry-pick -x deadbeef
 
 Make sure that the commit is actually a commit from the main branch, do not use the commits that belong to PR branches. So you can still trace the origin of the original commit back.
 
-### Only :stable/:latest is broken but :testing is not
+### Only :stable is broken but :testing is not
 
 The fix should still go in the main branch. Rare exceptions can be made when a feature is removed in the main branch and it's only available in the stable branch and it's causing failures in CI.
 
@@ -34,7 +34,7 @@ The [pull bot](https://github.com/wei/pull) will open a PR that wants to merge c
 - bump testing version in Justfile
 - deal with the wrath of 3rd party repos and the like
 
-## new :stable/:latest based on new fedora version
+## new :stable based on new fedora version
 
 - wait for the proper Fedora Release (package update freeze is over)
 - wait for coreos:stable release (~2 weeks after Fedora) -> PR ublue-os/akmods
@@ -44,12 +44,12 @@ After that you make a new branch called stable-f45 and update branch protection 
 
 ## Overview
 
-|                                                           | :stable                                                                                                         |  :latest                                                                                           | :testing                                                        |
-|-----------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
-| builds from which branch  ?                               | stable-f$FEDORA_VERSION                                                                                         |  stable-f$FEDORA_VERSION                                                                           | main                                                            |
-| kernel flavor                                             | coreos-stable pinned when regressions occur                                                                     |  whatever fedora ships, pinned when really bad regressions occur                                   | whatever fedora ships, pinned when really bad regressions occur |
-| Published when?                                           | weekly cron, manual trigger in case of emergency                                                                |  when PRs are merged, daily or multiple times a day                                                | when PRs are merged, daily or multiple times a day              |
-| Built when?                                               | Ideally only on promotion PRs, but on all PRs would be fine as well to see if they still build                  |  on merges into stable-f$FEDORA_VERSION                                                            | on merges into main                                             | 
-| Why does this exist                                       | to protect users from fedora regressions so there is enough time in between to fix/workaround  things if needed |  having the newest kernel from fedora is useful to spot regressions before they make it to :stable | Test changes we make in ublue so they can go to the main branch |
-| Who should use this?                                      | Regular users                                                                                                   |  Enthusiasts                                                                                       | Enthusiasts, Testers, People with multiple Aurora machines      |
+|                                                           | :stable                                                                                                         | :testing                                                        |
+|-----------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
+| builds from which branch  ?                               | stable-f$FEDORA_VERSION                                                                                         | main                                                            |
+| kernel flavor                                             | coreos-stable pinned when regressions occur                                                                     | whatever fedora ships, pinned when really bad regressions occur |
+| Published when?                                           | weekly cron, manual trigger in case of emergency                                                                | when PRs are merged, daily or multiple times a day              |
+| Built when?                                               | Ideally only on promotion PRs, but on all PRs would be fine as well to see if they still build                  | on merges into main                                             |
+| Why does this exist                                       | to protect users from fedora regressions so there is enough time in between to fix/workaround  things if needed | Test changes we make in ublue so they can go to the main branch |
+| Who should use this?                                      | Regular users                                                                                                   | Enthusiasts, Testers, People with multiple Aurora machines      |
 

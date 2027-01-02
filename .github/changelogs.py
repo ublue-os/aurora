@@ -11,10 +11,6 @@ from collections import defaultdict
 REGISTRY = "ghcr.io/ublue-os/"
 COSIGN_KEY = "https://raw.githubusercontent.com/ublue-os/aurora/refs/heads/main/cosign.pub"
 
-IMAGE_MATRIX_LATEST = {
-    "experience": ["base", "dx"],
-    "image_flavor": ["main", "nvidia-open"],
-}
 IMAGE_MATRIX = {
     "experience": ["base", "dx"],
     "image_flavor": ["main", "nvidia-open"],
@@ -111,10 +107,7 @@ BLACKLIST_VERSIONS = [
 
 
 def get_images(target: str):
-    if "latest" in target:
-        matrix = IMAGE_MATRIX_LATEST
-    else:
-        matrix = IMAGE_MATRIX
+    matrix = IMAGE_MATRIX
 
     for experience, image_flavor in product(*matrix.values()):
         img = "aurora"
