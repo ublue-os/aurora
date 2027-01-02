@@ -205,12 +205,10 @@ TAILSCALE=(tailscale)
 
 dnf -y install --from-repo="${COPR_PREFIX}:ublue-os:packages" "${COPR_UBLUE_OS_PACKAGES[@]}"
 
-# TODO: figure something out that works well across DX, nvidia with the ublue-os coprs
-# so we can have less transactions, while still not being vulnerable to copr injections
+# Install tailscale & kAirpods
 # shellcheck disable=SC1010
-dnf do -y \
+dnf -y do \
   --action install --from-repo="${COPR_PREFIX}:ledif:kairpods" kairpods \
-  --action install --from-repo="${COPR_PREFIX}:lizardbyte:stable" Sunshine \
   --action install --from-repo='tailscale-stable' "${TAILSCALE[@]}"
 
 # Packages to exclude - common to all versions
