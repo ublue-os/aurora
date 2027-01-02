@@ -1,21 +1,21 @@
 images:
-  # https://gitlab.com/fedora/ostree/ci-test
-  - name: kinoite
-    image: quay.io/fedora-ostree-desktops/kinoite
+  # https://forge.fedoraproject.org/atomic-desktops/remix-preview
+  - name: kde
+    image: quay.io/fedora-remix-atomic-desktops-preview/kde
     tag: 45
-    digest: sha256:2f96ca5b322caa7df70ac7e4bbc870aef60bff9b97a9266c44aecb9974e213af
+    digest: sha256:d78cce8b9debe9e26cc46dbc0d5e62e7c13c7b241d6100a25d0f1f0cb8d7667e
 
   # https://github.com/get-aurora-dev/common
   - name: common
     image: ghcr.io/get-aurora-dev/common
     tag: latest
-    digest: sha256:10b8af8ce4022039c5d172492a9db5265e5b360f84deb9362b56cc336f937e51
+    digest: sha256:d8a3ff9fb9edd0fa9d3c7b83472b6a39b49753451f20493b5d2d7c08fa6d9d1e
 
   # https://github.com/ublue-os/brew
   - name: brew
     image: ghcr.io/ublue-os/brew
     tag: latest
-    digest: sha256:93debfe361bb4e6f36d225ccf6ecdce78a7708463f0d33dbc20c0d54f1bac10e
+    digest: sha256:f5b0c3d5be70de99294f41517ab95d1d63724ef46e04da8f904272985bffbe0d
 
   # https://github.com/coreos/chunkah
   - name: chunkah

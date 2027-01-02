@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -eoux pipefail
 
 # We need to have the ublue-os signing keys on the image!
@@ -41,13 +39,9 @@ xmllint --noout \
 # See: https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-preinstall
 test -f /usr/share/flatpak/preinstall.d/bazaar.preinstall
 
-# plasma-welcome customizations (pages come from get-aurora-dev/common),
-# the wrapper in /usr/bin/plasma-welcome lists 01-Bazaar and 02-Donate explicitly
 test -f /usr/share/plasma/plasma-welcome/intro-customization.desktop
 test -f /usr/share/plasma/plasma-welcome/extra-pages/01-Bazaar.qml
 test -f /usr/share/plasma/plasma-welcome/extra-pages/02-Donate.qml
-test -x /usr/bin/plasma-welcome-original
-grep -qx "Icon=distributor-logo" /usr/share/applications/org.kde.plasma-welcome.desktop
 
 # Make sure this garbage never makes it to an image
 test -f /usr/lib/systemd/system/flatpak-add-fedora-repos.service && false
@@ -57,7 +51,7 @@ test -f /usr/share/flatpak/remotes.d/flathub.flatpakrepo
 
 # Make sure to not pull in the bazzite one
 if [[ ${UBLUE_IMAGE_TAG} != "testing-kde-nightly" ]]; then
-  rpm -q plasma-setup --qf "%{RELEASE}" | grep -q aurora
+  grep -q aurora < <(rpm -q plasma-setup --qf "%{RELEASE}")
 fi
 
 test -f /usr/share/doc/aurora/aurora.pdf
@@ -140,7 +134,7 @@ NEGATIVO=(
 )
 
 for package in "${NEGATIVO[@]}"; do
-  rpm -q --qf "%{NAME} %{VENDOR}" "${package}" | grep -q "negativo17\.org" || {
+  grep -q "negativo17\.org" < <(rpm -q --qf "%{NAME} %{VENDOR}" "${package}") || {
     echo "${package} not from negativo... Exiting"
     exit 1
   }
@@ -150,8 +144,10 @@ done
 # and are considered footguns
 UNWANTED_PACKAGES=(
   akonadi-server
+  fedora-bookmarks
+  fedora-chromium-config{,-kde}
   fedora-flathub-remote
-  fedora-logos
+  fedora-logos # violates fedora trademark
   fedora-third-party
   firefox
   plasma-discover
@@ -195,7 +191,7 @@ if [[ ${IMAGE_NAME} =~ nvidia ]]; then
 fi
 
 for unit in "${IMPORTANT_UNITS[@]}"; do
-  if ! systemctl is-enabled "$unit" 2> /dev/null | grep -q "^enabled$"; then
+  if ! grep -q "^enabled$" < <(systemctl is-enabled "$unit" 2> /dev/null); then
     echo "${unit} is not enabled"
     exit 1
   fi
@@ -207,6 +203,7 @@ fi
 
 /ctx/build_scripts/shared/validate-repos.sh
 
-uupd config-dump
+uupd config-dump > /dev/null
 
-echo "::endgroup::"
+# make sure copr plugin recognizes us as fedora
+grep -q "name_version: fedora-[0-9][0-9]$" < <(dnf copr debug)

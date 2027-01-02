@@ -32,6 +32,8 @@ on:
 env:
   IMAGE_REGISTRY: ghcr.io/${{ github.repository_owner }}
   GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+  # we embed this in /usr/lib/os-release as AURORA_CI_URL
+  GITHUB_CI_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}-${{ inputs.brand_name}}-${{ inputs.stream_name }}
@@ -90,10 +92,10 @@ jobs:
         uses: sigstore/cosign-installer@v4.1.4
         # be careful when upgrading major versions
         with:
-          cosign-release: 'v3.1.6'
+          cosign-release: 'v3.1.7'
 
       - name: Install ORAS
-        uses: oras-project/setup-oras@v2.0.4
+        uses: oras-project/setup-oras@v2.0.5
 
       - name: Check Just Syntax
         shell: bash
@@ -149,6 +151,7 @@ jobs:
             --tag "${MATRIX_STREAM_NAME}" \
             --flavor "${MATRIX_IMAGE_FLAVOR}" \
             --ghcr \
+            --ci-url "${GITHUB_CI_URL}" \
             --retry-pull
 
       - name: Write new DNF package cache

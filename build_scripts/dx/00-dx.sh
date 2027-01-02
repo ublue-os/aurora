@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -ouex pipefail
 
 # Apply IP Forwarding before installing Docker to prevent messing with LXC networking
@@ -92,8 +90,3 @@ mkdir -p /etc/modules-load.d
 tee /etc/modules-load.d/ip_tables.conf << EOF
 iptable_nat
 EOF
-
-# Branding Changes
-echo "Variant=Developer Experience" >> /usr/share/kde-settings/kde-profile/default/xdg/kcm-about-distrorc
-
-echo "::endgroup::"

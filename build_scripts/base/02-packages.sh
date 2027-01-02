@@ -1,23 +1,24 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -ouex pipefail
 
-dnf makecache --refresh
-
-# Versionlocked packages
-VERSIONLOCK=(
-  # Prevent partial upgrading, major kde version updates black screened
-  # https://github.com/ublue-os/aurora/issues/1227
-  "qt6-*"
-  plasma-desktop
-  # Keep libzstd in sync with the zstd binary, a mismatch breaks dracut
-  zstd
-  libzstd
+# these are probably a bad idea to upgrade outside of the base image because of
+# mismatches or overwriting changes made on base images
+VERSIONLOCK_GLOBAL=(
+  'selinux-policy*' # broken contexts
+  # /boot/bootupd-state.json uses values from the rpm-ostree base image compose, probably very bad idea to upgrade these
+  bootupd
+  'grub2-*'
+  'shim-*'
 )
 
-dnf versionlock add "${VERSIONLOCK[@]}"
+EXCLUDE_UPGRADE=(
+  'kernel*' # gets replaced anyway
+)
+
+dnf versionlock add "${VERSIONLOCK_GLOBAL[@]}"
+
+dnf upgrade -y --exclude "${EXCLUDE_UPGRADE[@]}"
 
 PLASMA_VERS=$(rpm -q --qf "%{VERSION}" plasma-desktop)
 COPR_PREFIX="copr:copr.fedorainfracloud.org"
@@ -41,6 +42,7 @@ FEDORA_PACKAGES=(
   autofs
   borgbackup
   davfs2
+  distribution-gpg-keys # we need them for terra during our build
   distrobox
   evtest
   fastfetch
@@ -93,6 +95,7 @@ FEDORA_PACKAGES=(
   restic
   samba-winbind{,-clients,-modules}
   sbsigntools
+  speech-dispatcher-utils # now needed because not here on new base images
   setools-console
   setroubleshoot-plugins
   solaar-udev
@@ -102,6 +105,7 @@ FEDORA_PACKAGES=(
   tesseract-devel
   tesseract-langpack-{deu,fra,spa,por,ita,pol,fin,nld,jpn,jpn_vert,hin,chi_sim,chi_sim_vert,chi_tra,chi_tra_vert}
   tmux
+  toolbox # konsole relies on this to show the bar at the bottom when using distrobox this probably needs to be fixed upstream
   traceroute
   vim
   xdg-native-messaging-proxy
@@ -111,6 +115,7 @@ FEDORA_PACKAGES=(
 
 # these should be fetched from solopasha copr on nightly images
 PLASMA_PACKAGES=(
+  plasma-browser-integration # also gone from new images
   plasma-firewall
   plasma-oxygen
 )
@@ -165,7 +170,6 @@ if [[ ${UBLUE_IMAGE_TAG} == "testing-kde-nightly" ]]; then
 fi
 
 COPR_UBLUE_OS_PACKAGES=(
-  kcm_ublue
   krunner-bazaar
   oversteer-udev
   # https://github.com/ublue-os/akmods/issues/537
@@ -175,6 +179,8 @@ COPR_UBLUE_OS_PACKAGES=(
 TERRA_PACKAGES=(
   # our auto-updater
   uupd
+  # graphical updater
+  bazzite-updater
   # used in motd, in general useful to have
   nerdfontssymbolsonly-nerd-fonts
   game-devices-udev
@@ -208,16 +214,12 @@ dnf do -y \
 # Packages to exclude - common to all versions
 EXCLUDED_PACKAGES=(
   akonadi-server{,-mysql}
-  fedora-bookmarks
-  fedora-chromium-config{,-kde}
-  fedora-third-party
-  firefox
   firewall-config
+  kaccounts-fedora
   kcharselect
   khelpcenter
   krfb{,-libs}
   plasma-discover{,-libs}
-  plasma-welcome-fedora
   # https://github.com/ublue-os/aurora/issues/3066
   xwaylandvideobridge
 )
@@ -234,6 +236,12 @@ dnf -y remove "${EXCLUDED_PACKAGES[@]}"
 #    dnf5 upgrade --refresh --advisory=FEDORA-2024-dd2e9fb225
 #fi
 
+# Pull the latest bootc release from updates-testing on testing images to get
+# fixes early.
+if [[ ${UBLUE_IMAGE_TAG} =~ "testing" ]]; then
+  dnf -y upgrade --enablerepo=updates-testing --refresh bootc
+fi
+
 # we won't be building plasma-setup for nightly versions of KDE
 if [[ ${UBLUE_IMAGE_TAG} != "testing-kde-nightly" ]]; then
   # https://invent.kde.org/plasma/plasma-setup/-/issues/72
@@ -248,8 +256,4 @@ if [[ ${IMAGE_FLAVOR} == "dx" ]]; then
 fi
 
 # Keep *-logos in RPM DB for downstream package installations
-# We are not allowed to ship an empty fedora-logos package
-dnf -y swap fedora-logos generic-logos
 rpm --erase --nodeps --nodb generic-logos
-
-echo "::endgroup::"

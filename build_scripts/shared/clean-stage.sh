@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -eoux pipefail
 
 # Revert back to upstream defaults
@@ -45,6 +43,5 @@ mkdir -p /var/tmp
 
 # Needs to be here to make the main image build strict (no /opt there)
 # This is for downstream images/stuff like k0s
+# shellcheck disable=SC2114
 rm -rf /opt && ln -s /var/opt /opt
-
-echo "::endgroup::"

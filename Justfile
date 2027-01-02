@@ -5,8 +5,8 @@ mod lint 'lint.just'
 check: lint::just-check
 
 export repo_organization := lowercase(env("GITHUB_REPOSITORY_OWNER", "ublue-os"))
-export base_image_org := lowercase(env("BASE_IMAGE_ORG", "quay.io/fedora-ostree-desktops"))
-export base_image_name := lowercase(env("BASE_IMAGE_NAME", "kinoite"))
+export base_image_org := lowercase(env("BASE_IMAGE_ORG", "quay.io/fedora-remix-atomic-desktops-preview"))
+export base_image_name := lowercase(env("BASE_IMAGE_NAME", "kde"))
 
 stable_version := "45"
 latest_version := "45"
@@ -125,6 +125,7 @@ validate $image $tag $flavor:
     fi
 
 # Build Image
+[arg("ci_url", long="ci-url")]
 [arg("flavor", long="flavor", short="f")]
 [arg("ghcr", long="ghcr", value="true")]
 [arg("image", long="image", short="i")]
@@ -133,7 +134,7 @@ validate $image $tag $flavor:
 [arg("retry_pull", long="retry-pull", value="true")]
 [arg("tag", long="tag", short="t")]
 [group('Image')]
-build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="false" $ghcr="false" $kernel_pin="" $retry_pull="false":
+build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="false" $ghcr="false" $kernel_pin="" $retry_pull="false" $ci_url="localhost":
     #!/usr/bin/env bash
     set -eoux pipefail
 
@@ -239,8 +240,9 @@ build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="fal
     BUILD_ARGS=()
     # Target
     if [[ "${image}" =~ dx ]]; then
-           BUILD_ARGS+=("--build-arg" "IMAGE_FLAVOR=dx")
-           target="dx"
+        BUILD_ARGS+=("--build-arg" "IMAGE_FLAVOR=dx")
+    else
+        BUILD_ARGS+=("--build-arg" "IMAGE_FLAVOR=")
     fi
     BUILD_ARGS+=("--build-arg" "AKMODS_FLAVOR=${akmods_flavor}")
     BUILD_ARGS+=("--build-arg" "BASE_IMAGE_ORG=${base_image_org}")
@@ -257,6 +259,9 @@ build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="fal
     else
         BUILD_ARGS+=("--build-arg" "SHA_HEAD_SHORT=deadbeef")
     fi
+
+    BUILD_ARGS+=("--build-arg" "CI_URL=${ci_url}")
+
     BUILD_ARGS+=("--build-arg" "UBLUE_IMAGE_TAG=${tag}")
 
     # Labels
@@ -302,7 +307,6 @@ build $image=default_image $tag=default_tag $flavor=default_flavor $rechunk="fal
     fi
 
     ${BUILDAH} build "${PODMAN_BUILD_ARGS[@]}" .
-    echo "::endgroup::"
 
 # Build Image and Rechunk
 [arg("flavor", long="flavor", short="f")]
@@ -563,10 +567,6 @@ generate-build-tags $image=default_image $tag=default_tag $flavor=default_flavor
       # Legacy Compatibility Tag so stable-daily points to stable, do not remove this
       BUILD_TAGS+=("{{ tag }}-daily")
       BUILD_TAGS+=("${version}")
-      BUILD_TAGS+=("{{ tag }}-daily-${version}")
-      BUILD_TAGS+=("{{ tag }}-daily-${version:3}")
-      BUILD_TAGS+=("{{ tag }}-daily-${version}.${POINT}")
-      BUILD_TAGS+=("{{ tag }}-daily-${version:3}.${POINT}")
     elif [[ "{{ tag }}" == latest ]]; then
       # We only want :$FEDORA_VERSION to point to :latest
       BUILD_TAGS+=("{{ tag }}-${FEDORA_VERSION}")
@@ -784,16 +784,23 @@ setup-cache $image=default_image $tag=default_tag $flavor=default_flavor $ghcr="
     fi
 
 # Example: just bootc -t testing -- --help
+# Example: just bootc --ref ghcr.io/ublue-os/aurora:testing
 [arg("flavor", long="flavor", short="f")]
 [arg("image", long="image", short="i")]
+[arg("ref", long="ref", short="r")]
 [arg("tag", long="tag", short="t")]
 [private]
-bootc $image=default_image $tag=default_tag $flavor=default_flavor *ARGS:
+bootc $image=default_image $tag=default_tag $flavor=default_flavor $ref="" *ARGS:
     #!/usr/bin/env bash
     set -eoux pipefail
 
     {{ just }} validate --image "${image}" --tag "${tag}" --flavor "${flavor}"
     image_name=$({{ just }} image_name --image "${image}" --tag "${tag}" --flavor "${flavor}")
+    IMAGE="${image_name}:${tag}"
+
+    if [[ ${ref} != "" ]]; then
+      IMAGE=${ref}
+    fi
 
     BOOTC_INSTALL_OPTIONS=()
     BOOTC_INSTALL_OPTIONS+=("-v" "/var/lib/containers:/var/lib/containers" "-v" "/etc/containers:/etc/containers")
@@ -808,27 +815,28 @@ bootc $image=default_image $tag=default_tag $flavor=default_flavor *ARGS:
         "${BOOTC_INSTALL_OPTIONS[@]}" \
         -v /dev:/dev \
         -v "${BUILD_BASE_DIR:-.}:/data" \
-        "${image_name}:${tag}" bootc {{ ARGS }}
+        "${IMAGE}" bootc {{ ARGS }}
 
 # Example: sudo just disk-image -t testing --backend composefs
+# Example: sudo just disk-image --ref ghcr.io/ublue-os/aurora:testing
 # Create bootable image
 [arg("backend", long="backend")]
 [arg("flavor", long="flavor", short="f")]
 [arg("ghcr", long="ghcr", value="true")]
 [arg("image", long="image", short="i")]
+[arg("ref", long="ref", short="r")]
 [arg("tag", long="tag", short="t")]
 [group('Utility')]
-disk-image $image=default_image $tag=default_tag $flavor=default_flavor $ghcr="false" $backend="ostree":
+disk-image $image=default_image $tag=default_tag $flavor=default_flavor $ref="" $ghcr="false" $backend="ostree":
     #!/usr/bin/env bash
     set -eoux pipefail
 
-    # this is enough for base aurora to make it more likely to run in CI
     if [[ "${ghcr}" == "true" ]]; then
-      # absurd size so it will always be enough for the image
-      IMG_SIZE=35G
+      # we only care about having enough for the install to finish and nothing else in CI
+      IMG_SIZE=25G
     else
       # Should at least be enough to rebase and install couple applications
-      IMG_SIZE=40G
+      IMG_SIZE=50G
     fi
 
     BYTES_IMAGE_SIZE=$(numfmt --from=iec ${IMG_SIZE})
@@ -852,7 +860,13 @@ disk-image $image=default_image $tag=default_tag $flavor=default_flavor $ghcr="f
       BOOTC_INSTALL_ARGS+=("--bootloader grub" "--composefs-backend")
     fi
 
-    {{ just }} bootc --image "${image}" --tag "${tag}" --flavor "${flavor}" install to-disk -- "${BOOTC_INSTALL_ARGS[@]}"
+    if [[ ${ref} != "" ]]; then
+      IMAGE="--ref ${ref}"
+    else
+      IMAGE="--image ${image} --tag ${tag} --flavor ${flavor}"
+    fi
+
+    {{ just }} bootc ${IMAGE} install to-disk -- "${BOOTC_INSTALL_ARGS[@]}"
 
 # FIXME: Please consider using podman push in the future for signing as well instead of temporary tag + cosign
 # See: https://github.com/ublue-os/aurora/pull/2199

@@ -1,11 +1,6 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -eoux pipefail
-
-# HACK for https://github.com/ublue-os/aurora/issues/2624 https://bugs.kde.org/show_bug.cgi?id=523540
-mv /usr/bin/plasma-welcome /usr/bin/plasma-welcome-original
 
 # Copy Files to Container
 rsync -rvKl /ctx/system_files/shared/ /
@@ -52,9 +47,6 @@ ln -s /usr/share/applications/dev.getaurora.offline-docs.desktop /usr/share/kglo
 desktop-file-edit --set-key=X-KDE-Shortcuts --set-value='Ctrl+Alt+T,Meta+Return' /usr/share/applications/org.kde.konsole.desktop
 ln -sf /usr/share/applications/org.kde.konsole.desktop /usr/share/kglobalaccel/org.kde.konsole.desktop
 
-# Show the Aurora logo instead of the KDE logo for plasma-welcome (window icon and app launcher)
-desktop-file-edit --set-icon=distributor-logo /usr/share/applications/org.kde.plasma-welcome.desktop
-
 # we don't want them to show up graphically
 for file in htop nvtop; do
   if [[ -f "/usr/share/applications/${file}.desktop" ]]; then
@@ -62,4 +54,6 @@ for file in htop nvtop; do
   fi
 done
 
-echo "::endgroup::"
+# we want aurora icons and not bazzite one's
+desktop-file-edit --set-icon=aurora-update /usr/share/applications/io.github.rfrench3.bazzite-updater.desktop
+cp /usr/share/icons/hicolor/scalable/apps/aurora-update.svg /usr/share/icons/hicolor/scalable/apps/io.github.rfrench3.bazzite-updater.svg

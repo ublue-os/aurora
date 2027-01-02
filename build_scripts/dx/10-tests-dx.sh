@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -eoux pipefail
 
 IMPORTANT_PACKAGES_DX=(
@@ -28,10 +26,8 @@ IMPORTANT_UNITS=(
 )
 
 for unit in "${IMPORTANT_UNITS[@]}"; do
-  if ! systemctl is-enabled "$unit" 2> /dev/null | grep -q "^enabled$"; then
+  if ! grep -q "^enabled$" < <(systemctl is-enabled "$unit" 2> /dev/null); then
     echo "${unit} is not enabled"
     exit 1
   fi
 done
-
-echo "::endgroup::"
